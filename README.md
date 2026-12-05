@@ -77,9 +77,6 @@ BloatStrip rejects bloated web wrappers (0% Chromium, 0% Electron). The interfac
 
 ![AVX2 Parallel Extraction vs. Legacy Interpreters](assets/telemetry_benchmark_table.png)
 
-</div>
-> **Architectural Note:** Streaming `BufReader` + `serde_json` deserialization processed in fixed parallel Rayon batches. Zero full-DOM AST allocation and zero garbage collector pause loops.
-
 ---
 
 ## 6. Technical Specifications
