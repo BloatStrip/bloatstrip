@@ -19,7 +19,7 @@ BloatStrip is a local, air-gapped native Windows 10/11 (x64) desktop utility bui
 
 | Engine | Release Package | Supported Input Schemas |
 | :--- | :--- | :--- |
-| **Gemini Engine** | `v2.0.0` | Google Takeout `MyActivity.json`, `.jsonl` |
+| **Gemini Engine** | `v2.0.0` | `MyActivity.json`, `.jsonl` |
 | **Anthropic Engine** | `v2.0.0` | `conversations.json`, `.jsonl` |
 | **OpenAI Engine** | `v2.0.0` | `conversations.json` |
 
