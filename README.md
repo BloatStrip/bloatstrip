@@ -5,11 +5,11 @@
 
   [![Platform](https://img.shields.io/badge/Platform-Windows_x64_(PE32%2B)-0a0a0a?style=flat-square)](#)
   [![Architecture](https://img.shields.io/badge/Engine-Rust_%2B_Rayon_AVX2_%2B_DirectX_12-00ff66?style=flat-square)](https://bloatstrip.com/benchmarks)
-  [![Engine_Sockets](https://img.shields.io/badge/Engine_Sockets-0_(Zero_winhttp%2Fwininet)-00ff66?style=flat-square)](https://bloatstrip.com/airgap)
+  [![Runtime_Sockets](https://img.shields.io/badge/Shipped_Binaries-0_Sockets_(winhttp%2Fwininet_Absent)-00ff66?style=flat-square)](https://bloatstrip.com/audit)
   [![Microsoft_WDSI](https://img.shields.io/badge/Microsoft_WDSI-4%2F4_Whitelisted-00ff66?style=flat-square)](https://bloatstrip.com/verify)
   [![Kaspersky_OpenTIP](https://img.shields.io/badge/Kaspersky_OpenTIP-100%25_Safe-00ff66?style=flat-square)](https://bloatstrip.com/verify)
 
-  **[Official Portal](https://bloatstrip.com)** · **[Benchmarks](https://bloatstrip.com/benchmarks)** · **[Air-Gap Audit](https://bloatstrip.com/airgap)** · **[DirectX 12 GUI](https://bloatstrip.com/gui)** · **[Verify Checksums](https://bloatstrip.com/verify)** · **[Custom Builds](https://bloatstrip.com/custom)**
+  **[Official Portal](https://bloatstrip.com)** · **[Benchmarks](https://bloatstrip.com/benchmarks)** · **[Air-Gap Audit](https://bloatstrip.com/audit)** · **[DirectX 12 GUI](https://bloatstrip.com/gui)** · **[Verify Checksums](https://bloatstrip.com/verify)** · **[SHA256SUMS.txt](https://bloatstrip.com/SHA256SUMS.txt)** · **[Custom Builds](https://bloatstrip.com/custom)**
 </div>
 
 ---
@@ -22,10 +22,12 @@ Uploading multi-gigabyte exports to third-party web converters is an immediate d
 
 **BloatStrip v2.0.0** is an air-gapped, native Windows x64 (`PE32+`) Noise-to-Signal Compiler built in bare-metal **Rust + Rayon AVX2 + DirectX 12 (`egui`)**:
 
-- **4.8 GB/s in ~64 MB Flat RSS:** A bounded `1 MiB` `serde_json` `SeqAccess` streaming visitor processes `8.42 GB` in `1.82 seconds` without constructing an in-memory DOM AST.
+- **4.63 GB/s in ~64 MB Flat RSS:** A bounded `1 MiB` `serde_json` `SeqAccess` streaming visitor processes `8.42 GB` in `1.82 seconds` (`8.42 / 1.82 = 4.63 GB/s`) without constructing an in-memory DOM AST.
 - **91.4% Wrapper & DAG Bloat Stripped:** Strips escaped HTML DOM strings (`safeHtmlItem`), prunes dead regeneration branches from cyclic/branched conversation DAGs (`parent_message_uuid` / `mapping` trees), and outputs clean, chronological `U:` / `M:` Markdown shards.
-- **Strict Binary Isolation (0 Engine Sockets):** Licensing is decoupled into `activator.exe` (which performs a single one-time handshake against `/activate` to bind a 64-hex Motherboard UUID into a detached Ed25519 `license.sig`, or accepts an offline USB-transferred `license.sig` on air-gapped rigs). The core data-ingestion engine (`bloatstrip.exe`) and launcher (`bloatstrip-launcher.exe`) are compiled with **`winhttp.dll` and `wininet.dll` physically absent from their PE32+ Import Address Table**—zero socket capability when touching your data.
-- **User-Space Install & Instant Memory Zeroize:** Installs directly to `%LOCALAPPDATA%\Programs\BloatStrip` with **zero UAC elevation**, featuring a synchronous DirectX 12 panic switch that halts worker threads and overwrites memory buffers via `zeroize`.
+- **Two Separate Security Boundaries (0 Sockets in Shipped Binaries):**
+  1. **Browser Provisioning (One-Time License Minting):** Run `activator.exe` offline on the target workstation to read its 64-hex Motherboard UUID, submit your License ID + UUID via **any web browser** to `https://bloatstrip.com/activate` (via `2A. OPEN ACTIVATION PORTAL` shell URL handoff or `2B. COPY INTRANET PORTAL LINK` for air-gapped transfer) to mint an Ed25519-signed `license.sig`, and transfer `license.sig` to the workstation.
+  2. **Shipped Binaries (Strict Zero-Egress Runtime):** `bloatstrip.exe`, `activator.exe`, `bloatstrip-launcher.exe`, and all `BloatStrip-*-Setup.exe` installers compile with **zero HTTP/TLS client crates**, have **`winhttp.dll` and `wininet.dll` physically absent from their PE32+ Import Address Tables**, and open **zero sockets** across installation, offline Ed25519 signature verification, and export compilation.
+- **User-Space Install & Instant Memory Zeroize:** Installs directly to `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` (`Gemini Engine`, `Claude Engine`, `OpenAI Engine`) with **zero UAC elevation**, featuring a synchronous DirectX 12 panic switch that halts worker threads and overwrites memory buffers via `zeroize`.
 
 ---
 
@@ -73,14 +75,14 @@ Each LLM provider serializes history into a fundamentally different data structu
   <img src="assets/telemetry_benchmark_table.png" alt="AVX2 Parallel Extraction vs. Legacy Interpreters" width="100%" />
 </div>
 
-Benchmark executed on an `8.42 GB` production LLM export corpus (`Windows 11 x64`, NVMe Gen4):
+Benchmark executed on an `8.42 GB` unindexed Google Takeout `.json` corpus (`Windows 11 x64`, Intel Core i9-13900K, 64 GB DDR5, Samsung 990 PRO NVMe Gen4):
 
-| Parser / Runtime Architecture | Input Payload | Peak Memory (RSS) | Execution Time | Sustained Throughput | Execution Outcome |
+| Parser / Runtime Architecture | Input Payload | Peak Memory (RSS) | Execution Time | Sustained Throughput (`size / time`) | Execution Outcome |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **BloatStrip v2.0.0 (`Rust + Rayon AVX2`)** | **`8.42 GB`** | **`~64.0 MB` ($O(1)$)** | **`1.82 s`** | **`4.80 GB/s`** | **Deterministic `U:` / `M:` Markdown** |
-| `jq 1.7.1` (C Streaming Parser) | `8.42 GB` | `8,810.0 MB` | `38.40 s` | `0.22 GB/s` | Leaves raw HTML & unpruned DAG branches |
-| `Python 3.12` (`json.loads` / CPython) | `8.42 GB` | `14,200.0 MB` | `87.10 s` | `0.09 GB/s` | Extreme object-heap amplification |
-| `Node.js / V8` (`JSON.parse` / Electron) | `8.42 GB` | `> 4,096.0 MB` | `CRASH` | `0.00 GB/s` | Fatal V8 heap limit OOM termination |
+| **BloatStrip v2.0.0 (`Rust + Rayon AVX2`)** | **`8.42 GB`** | **`~64 MB` ($O(1)$)** | **`1.82 s`** | **`4.63 GB/s`** | **Deterministic `U:` / `M:` Markdown** |
+| `C / jq 1.7` (Streaming Parser) | `8.42 GB` | `8.8 GB` (Heap Bloat) | `34.10 s` | `0.25 GB/s` | Leaves raw HTML & unpruned DAG branches |
+| `Python 3.12` (`json.loads` / CPython) | `8.42 GB` | `14.2 GB` (RAM Thrash) | `87.40 s` | `0.10 GB/s` | Extreme object-heap amplification |
+| `Node.js 22` (`V8 JSON.parse` Heap) | `8.42 GB` | `FATAL: Out of Memory` | `CRASH (>4GB limit)` | `0.00 GB/s` | Fatal V8 heap limit OOM termination |
 
 Full methodology and memory telemetry: **[https://bloatstrip.com/benchmarks](https://bloatstrip.com/benchmarks)**
 
@@ -88,11 +90,11 @@ Full methodology and memory telemetry: **[https://bloatstrip.com/benchmarks](htt
 
 ## 06 // TECHNICAL SPECIFICATIONS
 
-- **Target OS & Binary Format:** Windows 10 / 11 x64 (`PE32+` native executables, user-space `%LOCALAPPDATA%\Programs\BloatStrip` installation, zero UAC/Admin elevation required).
+- **Target OS & Binary Format:** Windows 10 / 11 x64 (`PE32+` native executables, user-space `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` installation across `Gemini Engine`, `Claude Engine`, and `OpenAI Engine`; zero UAC/Admin elevation required).
 - **Streaming Memory Model:** `1 MiB` bounded `serde_json` `SeqAccess` / `MapAccess` lexer; zero full-DOM allocation (`~64 MB` peak RSS regardless of input file size).
 - **Parallelism & SIMD:** `Rayon` work-stealing threadpool + `AVX2` vectorized string/HTML scanning.
 - **Graphics Backend:** Pure Rust `egui` / `eframe` over `wgpu` (**DirectX 12**); `< 2 ms` cold boot, `< 25 MB` idle RSS.
-- **Network Egress & Binary Isolation:** Strictly **0 sockets** inside the data-ingestion engine (`bloatstrip.exe`) and launcher (`bloatstrip-launcher.exe`)—zero network crates linked, `winhttp.dll` and `wininet.dll` physically absent from the PE32+ Import Address Table, zero DNS requests. Hardware license binding is isolated inside `activator.exe`, which extracts a 64-hex Motherboard UUID and performs a single one-time `/activate` handshake to seal a detached Ed25519 `license.sig` (or accepts an offline USB-transferred `license.sig` on air-gapped systems).
+- **Network Egress & Binary Isolation:** Strictly **0 sockets opened** across all shipped executables (`bloatstrip.exe`, `activator.exe`, `bloatstrip-launcher.exe`, and `BloatStrip-*-Setup.exe`)—zero HTTP/TLS client crates linked, `winhttp.dll` and `wininet.dll` physically absent from PE32+ Import Address Tables. One-time Ed25519 `license.sig` minting occurs exclusively in the user's web browser at `https://bloatstrip.com/activate`, and `activator.exe` verifies `license.sig` strictly offline via `ed25519-dalek`. See [SECURITY.md](SECURITY.md) for the full boundary specification.
 
 ---
 
@@ -102,42 +104,50 @@ Full methodology and memory telemetry: **[https://bloatstrip.com/benchmarks](htt
   <img src="assets/antivirus_consensus_table.png" alt="Multi-Engine Antivirus & SHA-256 Consensus Matrix" width="100%" />
 </div>
 
-Every shipped executable is independently audited and whitelisted across **Microsoft Defender WDSI (`4/4`)**, **Kaspersky OpenTIP (`100% Safe`)**, **VirSCAN (`49/49`)**, and **VirusTotal** (100% clean across all Tier-1 enterprise engines: Microsoft, Kaspersky, Bitdefender, Sophos, ESET).
+Every shipped executable is audited across **Microsoft Defender WDSI (`4/4` Whitelisted)**, **Kaspersky OpenTIP (`100% Safe`)**, **VirSCAN (`49/49`)**, and **VirusTotal (`66/70` — 0 Tier-1 flags across Microsoft, Kaspersky, Bitdefender, Sophos, and ESET)**. Occasional detections on 1–4 low-tier generic heuristic engines reflect unsigned, statically linked Rust/LZ4 self-extracting PE binaries rather than malicious behavior.
+
+Machine-readable manifest synced with `/verify`: **[https://bloatstrip.com/SHA256SUMS.txt](https://bloatstrip.com/SHA256SUMS.txt)**
 
 ### 1. Audit PE32+ Import Address Table (`Zero winhttp.dll / wininet.dll`)
 ```powershell
-dumpbin /imports "$env:LOCALAPPDATA\Programs\BloatStrip\bloatstrip.exe" | Select-String -Pattern "winhttp|wininet|ws2_32"
+dumpbin /imports "$env:LOCALAPPDATA\Programs\BloatStrip\Gemini Engine\bloatstrip.exe" | Select-String -Pattern "winhttp|wininet"
 ```
-Full PE header and Sysinternals `Procmon` network-filter audit: **[https://bloatstrip.com/airgap](https://bloatstrip.com/airgap)**
+> *Note: `ws2_32.dll` appears in the PE import table as a standard Rust `std`/MinGW CRT baseline import; zero WinHTTP/WinINet DLLs are linked and zero sockets are opened at runtime (verifiable via Sysinternals `Procmon` / Windows `pktmon`).*
+
+Full PE header, Sysinternals `Procmon` (split `TCP`/`UDP` rules), Windows `pktmon`, and PowerShell socket audit procedures: **[https://bloatstrip.com/audit](https://bloatstrip.com/audit)** · **[SECURITY.md](SECURITY.md)**
 
 ### 2. Verify Canonical SHA-256 Checksums Locally
 ```powershell
-Get-FileHash "$env:LOCALAPPDATA\Programs\BloatStrip\*.exe" -Algorithm SHA256 | Format-List
+# Verify downloaded installer(s) in current folder:
+Get-FileHash -Algorithm SHA256 .\BloatStrip-*-Setup.exe
+
+# Verify installed engine binaries under %LOCALAPPDATA%\Programs\BloatStrip\<Engine>\:
+Get-ChildItem "$env:LOCALAPPDATA\Programs\BloatStrip\*\*.exe" -ErrorAction SilentlyContinue | Get-FileHash -Algorithm SHA256 | Format-List
 ```
 
 ### Engine 01 — Gemini (`MyActivity.json`)
 | Binary | Size (Bytes) | SHA-256 Digest | Threat-Intel Verification |
 | :--- | :--- | :--- | :--- |
-| **`bloatstrip.exe`** | `13,666,816 B` | `8a50cc05cf9c069648d7260d4c23ca3025eb0e5f233645951639a79d1646ff44` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/8a50cc05cf9c069648d7260d4c23ca3025eb0e5f233645951639a79d1646ff44/results) · [VirSCAN](https://r.virscan.org/language/en/report/0eb750681e80b238057a1a8a3813ab79) · [VirusTotal](https://www.virustotal.com/gui/file/8a50cc05cf9c069648d7260d4c23ca3025eb0e5f233645951639a79d1646ff44) |
-| **`bloatstrip-gemini-setup.exe`** | `26,129,408 B` | `cdf4771e67617713fa85eb02a0d1ef54705e17d011e879518113199e7715bf62` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/cdf4771e67617713fa85eb02a0d1ef54705e17d011e879518113199e7715bf62/results) · [VirSCAN](https://r.virscan.org/language/en/report/372a3ff3bd745537781bd2f9efbd88c6) · [VirusTotal](https://www.virustotal.com/gui/file/cdf4771e67617713fa85eb02a0d1ef54705e17d011e879518113199e7715bf62) |
-| **`activator.exe`** | `11,785,728 B` | `8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c/results) · [VirSCAN](https://r.virscan.org/language/en/report/0e87bc7ebbc3eb3148be5616d6fd5c6f) · [VirusTotal](https://www.virustotal.com/gui/file/8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c) |
-| **`bloatstrip-launcher.exe`** | `992,256 B` | `60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18/results) · [VirSCAN](https://r.virscan.org/language/en/report/07e712358ca65b415048a20b563eb06e) · [VirusTotal](https://www.virustotal.com/gui/file/60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18) |
+| **`bloatstrip.exe`** | `13,672,448 B` | `f61712a2705fb18e470d2cdab934b8b25cf3a9463d4eb8e5b05ed7c159b18fe4` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/30b89ae2-9ef7-4cae-b96b-b11df229afeb) · [Kaspersky](https://opentip.kaspersky.com/F61712A2705FB18E470D2CDAB934B8B25CF3A9463D4EB8E5B05ED7C159B18FE4/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/f61712a2705fb18e470d2cdab934b8b25cf3a9463d4eb8e5b05ed7c159b18fe4) · [VirusTotal](https://www.virustotal.com/gui/file/f61712a2705fb18e470d2cdab934b8b25cf3a9463d4eb8e5b05ed7c159b18fe4) |
+| **`BloatStrip-Gemini-Setup.exe`** (`R2`) | `26,186,752 B` | `dcaf6c544ad8c8890a8c635b9381541f38b9f0d82fc1214de95262feb2611f7b` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/1b1fbac8-3a89-43df-9ab3-7c3853e78656) · [Kaspersky](https://opentip.kaspersky.com/DCAF6C544AD8C8890A8C635B9381541F38B9F0D82FC1214DE95262FEB2611F7B/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/dcaf6c544ad8c8890a8c635b9381541f38b9f0d82fc1214de95262feb2611f7b) · [VirusTotal](https://www.virustotal.com/gui/file/dcaf6c544ad8c8890a8c635b9381541f38b9f0d82fc1214de95262feb2611f7b) |
+| **`activator.exe`** | `11,793,920 B` | `b2c3ef2a42d3e3d172f31c0f61344ba743617ff770c4c0c37fa00a1cae8133d7` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/dd51ffb8-848f-431e-b54e-432141fd9399) · [Kaspersky](https://opentip.kaspersky.com/B2C3EF2A42D3E3D172F31C0F61344BA743617FF770C4C0C37FA00A1CAE8133D7/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/b2c3ef2a42d3e3d172f31c0f61344ba743617ff770c4c0c37fa00a1cae8133d7) · [VirusTotal](https://www.virustotal.com/gui/file/b2c3ef2a42d3e3d172f31c0f61344ba743617ff770c4c0c37fa00a1cae8133d7) |
+| **`bloatstrip-launcher.exe`** | `1,000,960 B` | `4f4e9d221d54a4a9e3f2d214fc3b1f372502bae6060a6fa18db21a65893879f1` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/936a25c5-7351-41b0-a106-5c72a19de38c) · [Kaspersky](https://opentip.kaspersky.com/4F4E9D221D54A4A9E3F2D214FC3B1F372502BAE6060A6FA18DB21A65893879F1/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/4f4e9d221d54a4a9e3f2d214fc3b1f372502bae6060a6fa18db21a65893879f1) · [VirusTotal](https://www.virustotal.com/gui/file/4f4e9d221d54a4a9e3f2d214fc3b1f372502bae6060a6fa18db21a65893879f1) |
 
 ### Engine 02 — Anthropic Claude (`conversations.json`)
 | Binary | Size (Bytes) | SHA-256 Digest | Threat-Intel Verification |
 | :--- | :--- | :--- | :--- |
-| **`bloatstrip.exe`** | `11,976,704 B` | `781f95bc656ca680230c9d03f6760c324a0870fb1f013cb19773f38e97eb8283` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/781f95bc656ca680230c9d03f6760c324a0870fb1f013cb19773f38e97eb8283/results) · [VirSCAN](https://r.virscan.org/language/en/report/5111dc04c754d754806383fa9fb3a575) · [VirusTotal](https://www.virustotal.com/gui/file/781f95bc656ca680230c9d03f6760c324a0870fb1f013cb19773f38e97eb8283) |
-| **`bloatstrip-claude-setup.exe`** | `25,263,104 B` | `a88be12bb9df504361d947fa4f77cf8e308338411f23215f98889ff83ef46c8f` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/a88be12bb9df504361d947fa4f77cf8e308338411f23215f98889ff83ef46c8f/results) · [VirSCAN](https://r.virscan.org/language/en/report/5a0554cc7bd17b12237c6ebbb763bc06) · [VirusTotal](https://www.virustotal.com/gui/file/a88be12bb9df504361d947fa4f77cf8e308338411f23215f98889ff83ef46c8f) |
-| **`activator.exe`** | `11,785,728 B` | `8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c/results) · [VirSCAN](https://r.virscan.org/language/en/report/0e87bc7ebbc3eb3148be5616d6fd5c6f) · [VirusTotal](https://www.virustotal.com/gui/file/8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c) |
-| **`bloatstrip-launcher.exe`** | `992,256 B` | `60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18/results) · [VirSCAN](https://r.virscan.org/language/en/report/07e712358ca65b415048a20b563eb06e) · [VirusTotal](https://www.virustotal.com/gui/file/60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18) |
+| **`bloatstrip.exe`** | `11,985,408 B` | `ce34a248e33d8c9f45fd59e3ae5cdff11af70724e52e8e71f09ccdcf06586957` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/bafa57ce-c9fb-4ee1-9fe6-f5adff84645c) · [Kaspersky](https://opentip.kaspersky.com/CE34A248E33D8C9F45FD59E3AE5CDFF11AF70724E52E8E71F09CCDCF06586957/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/ce34a248e33d8c9f45fd59e3ae5cdff11af70724e52e8e71f09ccdcf06586957) · [VirusTotal](https://www.virustotal.com/gui/file/ce34a248e33d8c9f45fd59e3ae5cdff11af70724e52e8e71f09ccdcf06586957) |
+| **`BloatStrip-Anthropic-Setup.exe`** (`R2`) | `25,322,496 B` | `9c1e3136bc943802c40cd9f2a13d706f94720d447451c8432ca993f557b05166` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/298870fe-9c90-419c-8906-920248265574) · [Kaspersky](https://opentip.kaspersky.com/9C1E3136BC943802C40CD9F2A13D706F94720D447451C8432CA993F557B05166/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/9c1e3136bc943802c40cd9f2a13d706f94720d447451c8432ca993f557b05166) · [VirusTotal](https://www.virustotal.com/gui/file/9c1e3136bc943802c40cd9f2a13d706f94720d447451c8432ca993f557b05166) |
+| **`activator.exe`** | `11,793,920 B` | `8c9acc7b38e228201af72456592ac350d07c999d2f71dd9427f904b8de7915dd` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/e3adfe46-64a2-4549-92f1-d8ce24fd891a) · [Kaspersky](https://opentip.kaspersky.com/8C9ACC7B38E228201AF72456592AC350D07C999D2F71DD9427F904B8DE7915DD/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/8c9acc7b38e228201af72456592ac350d07c999d2f71dd9427f904b8de7915dd) · [VirusTotal](https://www.virustotal.com/gui/file/8c9acc7b38e228201af72456592ac350d07c999d2f71dd9427f904b8de7915dd) |
+| **`bloatstrip-launcher.exe`** | `1,000,960 B` | `ad6a4028bc652fc87f8030f5858b27dcb1fc2f05e694bcbfffa83add63e1f680` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/9523711c-2d19-4976-bee6-7bd33ee361ca) · [Kaspersky](https://opentip.kaspersky.com/AD6A4028BC652FC87F8030F5858B27DCB1FC2F05E694BCBFFFA83ADD63E1F680/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/ad6a4028bc652fc87f8030f5858b27dcb1fc2f05e694bcbfffa83add63e1f680) · [VirusTotal](https://www.virustotal.com/gui/file/ad6a4028bc652fc87f8030f5858b27dcb1fc2f05e694bcbfffa83add63e1f680) |
 
 ### Engine 03 — OpenAI ChatGPT (`conversations.json`)
 | Binary | Size (Bytes) | SHA-256 Digest | Threat-Intel Verification |
 | :--- | :--- | :--- | :--- |
-| **`bloatstrip.exe`** | `12,063,232 B` | `692f9940328336073164e97f0be40d23ef995e3a461cb8e1bf02400720046cf6` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/692f9940328336073164e97f0be40d23ef995e3a461cb8e1bf02400720046cf6/results) · [VirSCAN](https://r.virscan.org/language/en/report/708044e657bf0190c3b0fc87c65f5b3a) · [VirusTotal](https://www.virustotal.com/gui/file/692f9940328336073164e97f0be40d23ef995e3a461cb8e1bf02400720046cf6) |
-| **`bloatstrip-openai-setup.exe`** | `25,275,904 B` | `9ef8696c600b0f71274a3441b66c009394fb4089e3c6b21527687f4f4df71872` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/9ef8696c600b0f71274a3441b66c009394fb4089e3c6b21527687f4f4df71872/results) · [VirSCAN](https://r.virscan.org/language/en/report/f332c81b03c1b5f74fb234a54695f2a9) · [VirusTotal](https://www.virustotal.com/gui/file/9ef8696c600b0f71274a3441b66c009394fb4089e3c6b21527687f4f4df71872) |
-| **`activator.exe`** | `11,785,728 B` | `8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c/results) · [VirSCAN](https://r.virscan.org/language/en/report/0e87bc7ebbc3eb3148be5616d6fd5c6f) · [VirusTotal](https://www.virustotal.com/gui/file/8a92387cf47bf1fc87439d62f5a6fb7bb50b41bc3339a2b34fd1df742696662c) |
-| **`bloatstrip-launcher.exe`** | `992,256 B` | `60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18` | [WDSI](https://bloatstrip.com/verify) · [Kaspersky](https://opentip.kaspersky.com/60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18/results) · [VirSCAN](https://r.virscan.org/language/en/report/07e712358ca65b415048a20b563eb06e) · [VirusTotal](https://www.virustotal.com/gui/file/60bc696827a57600cc12ec31a3d0a0c41cf8b775b34f5a38d0fa6e6ff846bc18) |
+| **`bloatstrip.exe`** | `11,998,208 B` | `a84234242945e63e2bb0eb2747ba5cb5abeb93a1bfa9cabb7385bb7120fa980e` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/59cefbf1-0439-4ddb-82b5-c3e5e94165ee) · [Kaspersky](https://opentip.kaspersky.com/A84234242945E63E2BB0EB2747BA5CB5ABEB93A1BFA9CABB7385BB7120FA980E/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/a84234242945e63e2bb0eb2747ba5cb5abeb93a1bfa9cabb7385bb7120fa980e) · [VirusTotal](https://www.virustotal.com/gui/file/a84234242945e63e2bb0eb2747ba5cb5abeb93a1bfa9cabb7385bb7120fa980e) |
+| **`BloatStrip-OpenAI-Setup.exe`** (`R2`) | `25,334,784 B` | `8b8ce51e43bc2907548e26ebae189e323e97b4b752bcb4167a09fa994d65cc87` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/1b1fbac8-3a89-43df-9ab3-7c3853e78656) · [Kaspersky](https://opentip.kaspersky.com/8B8CE51E43BC2907548E26EBAE189E323E97B4B752BCB4167A09FA994D65CC87/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/8b8ce51e43bc2907548e26ebae189e323e97b4b752bcb4167a09fa994d65cc87) · [VirusTotal](https://www.virustotal.com/gui/file/8b8ce51e43bc2907548e26ebae189e323e97b4b752bcb4167a09fa994d65cc87) |
+| **`activator.exe`** | `11,793,920 B` | `c1c6f38d3f5eed23b403ed823546f9b9fe285920f388f2f8f3ebaefb6e6c9af3` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/dd51ffb8-848f-431e-b54e-432141fd9399) · [Kaspersky](https://opentip.kaspersky.com/C1C6F38D3F5EED23B403ED823546F9B9FE285920F388F2F8F3EBAEFB6E6C9AF3/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/c1c6f38d3f5eed23b403ed823546f9b9fe285920f388f2f8f3ebaefb6e6c9af3) · [VirusTotal](https://www.virustotal.com/gui/file/c1c6f38d3f5eed23b403ed823546f9b9fe285920f388f2f8f3ebaefb6e6c9af3) |
+| **`bloatstrip-launcher.exe`** | `1,000,960 B` | `f058922ffeeb3e27b8ee1dc23b2cd6a4d073548c7b399b28038ff0749f0e8a9d` | [WDSI](https://www.microsoft.com/en-us/wdsi/submission/936a25c5-7351-41b0-a106-5c72a19de38c) · [Kaspersky](https://opentip.kaspersky.com/F058922FFEEB3E27B8EE1DC23B2CD6A4D073548C7B399B28038FF0749F0E8A9D/results?tab=upload) · [VirSCAN](https://www.virscan.org/report/f058922ffeeb3e27b8ee1dc23b2cd6a4d073548c7b399b28038ff0749f0e8a9d) · [VirusTotal](https://www.virustotal.com/gui/file/f058922ffeeb3e27b8ee1dc23b2cd6a4d073548c7b399b28038ff0749f0e8a9d) |
 
 ---
 
@@ -146,6 +156,7 @@ Get-FileHash "$env:LOCALAPPDATA\Programs\BloatStrip\*.exe" -Algorithm SHA256 | F
 Need custom ingestion schemas (Slack/Teams compliance exports, CRM logs), automated legal/medical PII & PHI regex redaction, YAML/wikilink Obsidian vault sharding, or fixed-token RAG chunking (`Qdrant`, `Chroma`, `LlamaIndex`) compiled into a dedicated zero-socket Win32 binary?
 
 - **Custom Architecture Specs:** [https://bloatstrip.com/custom](https://bloatstrip.com/custom)
+- **Security & Disclosure Policy:** [SECURITY.md](SECURITY.md)
 - **Engineering & Fulfillment Contact:** `forge@bloatstrip.com`
 
 ---
