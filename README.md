@@ -3,11 +3,11 @@
 
   <br />
 
-  [![Platform](https://img.shields.io/badge/Platform-Windows_x64_(PE32%2B)-0a0a0a?style=flat-square)](#)
-  [![Architecture](https://img.shields.io/badge/Engine-Rust_%2B_Rayon_AVX2_%2B_DirectX_12-00ff66?style=flat-square)](https://bloatstrip.com/benchmarks)
-  [![Runtime_Sockets](https://img.shields.io/badge/Shipped_Binaries-0_Sockets_(winhttp%2Fwininet_Absent)-00ff66?style=flat-square)](https://bloatstrip.com/audit)
-  [![Microsoft_WDSI](https://img.shields.io/badge/Microsoft_WDSI-4%2F4_Whitelisted-00ff66?style=flat-square)](https://bloatstrip.com/verify)
-  [![Kaspersky_OpenTIP](https://img.shields.io/badge/Kaspersky_OpenTIP-100%25_Safe-00ff66?style=flat-square)](https://bloatstrip.com/verify)
+  [![Platform](https://img.shields.io/badge/Platform-Windows_x64_(PE32%2B)-1e293b?style=flat-square&labelColor=0a0a0a)](#)
+  [![Architecture](https://img.shields.io/badge/Engine-Rust_%2B_Rayon_AVX2_%2B_DirectX_12-1e293b?style=flat-square&labelColor=0a0a0a)](https://bloatstrip.com/benchmarks)
+  [![Runtime_Sockets](https://img.shields.io/badge/Shipped_Binaries-0_Sockets_(winhttp%2Fwininet_Absent)-065f46?style=flat-square&labelColor=0a0a0a)](https://bloatstrip.com/audit)
+  [![Microsoft_WDSI](https://img.shields.io/badge/Microsoft_WDSI-4%2F4_Whitelisted-065f46?style=flat-square&labelColor=0a0a0a)](https://bloatstrip.com/verify)
+  [![Kaspersky_OpenTIP](https://img.shields.io/badge/Kaspersky_OpenTIP-100%25_Safe-065f46?style=flat-square&labelColor=0a0a0a)](https://bloatstrip.com/verify)
 
   **[Official Portal](https://bloatstrip.com)** · **[Benchmarks](https://bloatstrip.com/benchmarks)** · **[Air-Gap Audit](https://bloatstrip.com/audit)** · **[DirectX 12 GUI](https://bloatstrip.com/gui)** · **[Verify Checksums](https://bloatstrip.com/verify)** · **[SHA256SUMS.txt](https://bloatstrip.com/SHA256SUMS.txt)** · **[Custom Builds](https://bloatstrip.com/custom)**
 </div>
