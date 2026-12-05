@@ -1,147 +1,150 @@
-<div align="center">
+<pre style='color:#cfcfc2;background-color:#232629;'>
+<span style='color:#2980b9;'>&lt;</span><b>div</b><span style='color:#27ae60;'> align</span><span style='color:#3f8058;'>=</span><span style='color:#f44f4f;'>&quot;center&quot;</span><span style='color:#2980b9;'>&gt;</span>
 
-![BloatStrip Sovereign Engine](assets/readme_header.png)
+<span style='color:#95da4c;background:#4d1f24;'>![BloatStrip Sovereign Engine](assets/readme_header.png)</span>
 
-# BLOATSTRIP // SOVEREIGN ENGINE
-### ABSOLUTE-ZERO LOCAL NOISE-TO-SIGNAL COMPILER FOR MULTI-GB AI EXPORTS
+<b><span style='color:#8e44ad;'># BLOATSTRIP // SOVEREIGN ENGINE</span></b>
+<b><span style='color:#8e44ad;'>### ABSOLUTE-ZERO LOCAL NOISE-TO-SIGNAL COMPILER FOR MULTI-GB AI EXPORTS</span></b>
 
-**The industry wants your intellectual history locked in their cloud. BloatStrip is the counter-measure.**
+<b>**The industry wants your intellectual history locked in their cloud. BloatStrip is the counter-measure.**</b>
 
-</div>
+<b>**[Official Portal](https://bloatstrip.com)**</b> · <b>**[Benchmarks](https://bloatstrip.com/benchmarks)**</b> · <b>**[Verify Checksums](https://bloatstrip.com/verify)**</b> · <b>**[Custom Builds](https://bloatstrip.com/custom)**</b>
 
----
+<span style='color:#2980b9;'>&lt;/</span><b>div</b><span style='color:#2980b9;'>&gt;</span>
 
-## 1. System Overview
+<b>---</b>
 
-BloatStrip is a local, air-gapped native Windows 10/11 (x64) desktop utility built in Rust for **founders, lawyers, analysts, researchers, Obsidian/Notion operators, and AI power users** on personal or IT-managed corporate workstations. As a Zero-DOM Noise-to-Signal Compiler, it compiles multi-gigabyte AI archives (Google Takeout Gemini `MyActivity.json` / `.jsonl`, Anthropic Claude `conversations.json` / `.jsonl`, and OpenAI ChatGPT `conversations.json`) into dense, LLM-ready Markdown (`U:` / `M:` turns) in milliseconds—**zero Admin/UAC elevation**, **zero Python/Node/CLI setup**, **zero network sockets**, and **zero telemetry**. Custom schema/framework builds are documented at [`https://bloatstrip.com/custom`](https://bloatstrip.com/custom).
+<b><span style='color:#8e44ad;'>## 1. System Overview</span></b>
 
----
+BloatStrip is a local, air-gapped native Windows 10/11 (x64) desktop utility built in Rust for <b>**founders, lawyers, analysts, researchers, Obsidian/Notion operators, and AI power users**</b> on personal or IT-managed corporate workstations. As a Zero-DOM Noise-to-Signal Compiler, it compiles multi-gigabyte AI archives into dense, LLM-ready Markdown (<span style='color:#c45b00;'>`U:`</span> / <span style='color:#c45b00;'>`M:`</span> turns) in milliseconds—<b>**zero Admin/UAC elevation**</b>, <b>**zero Python/Node/CLI setup**</b>, <b>**zero network sockets**</b>, and <b>**zero telemetry**</b>. Custom schema/framework builds are documented at <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>bloatstrip.com/custom</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://bloatstrip.com/custom</span><span style='color:#7a7c7d;'>)</span>.
 
-## 2. Surgical Dissection
+<span style='color:#27ae60;'>|</span> Engine <span style='color:#27ae60;'>|</span> Release Package <span style='color:#27ae60;'>|</span> Supported Input Schemas <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Google Gemini**</b> <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`BLOATSTRIP`</span> <span style='color:#27ae60;'>|</span> Google Takeout <span style='color:#c45b00;'>`MyActivity.json`</span>, <span style='color:#c45b00;'>`.jsonl`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Anthropic Claude**</b> <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`BLOATSTRIP-CLAUDE`</span> <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`conversations.json`</span>, <span style='color:#c45b00;'>`.jsonl`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**OpenAI ChatGPT**</b> <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`BLOATSTRIP-OPENAI`</span> <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`conversations.json`</span> <span style='color:#27ae60;'>|</span>
+
+<b>---</b>
+
+<b><span style='color:#8e44ad;'>## 2. Surgical Dissection</span></b>
 
 Multi-gigabyte AI Takeouts ship as massive, unreadable JSON envelopes bloated with tracking hashes, UUID trees, and HTML wrappers. BloatStrip parses and reconstructs the data stream into pure, human-readable chronological Markdown.
 
-<div align="center">
+<span style='color:#2980b9;'>&lt;</span><b>div</b><span style='color:#27ae60;'> align</span><span style='color:#3f8058;'>=</span><span style='color:#f44f4f;'>&quot;center&quot;</span><span style='color:#2980b9;'>&gt;</span>
 
-![Raw Takeout Bloat vs. Dissected Markdown Signal](assets/benchmark_side_by_side.png)
+<span style='color:#95da4c;background:#4d1f24;'>![Raw Takeout Bloat vs. Dissected Markdown Signal](assets/benchmark_side_by_side.png)</span>
 
-*91.4% metadata overhead surgically excised. 100% conversational context signal preserved.*
+<i>*91.4% metadata overhead surgically excised. 100% conversational context signal preserved.*</i>
 
-</div>
+<span style='color:#2980b9;'>&lt;/</span><b>div</b><span style='color:#2980b9;'>&gt;</span>
 
----
+<b>---</b>
 
-## 3. Native Win32 DirectX 12 Viewport
+<b><span style='color:#8e44ad;'>## 3. Native Win32 DirectX 12 Viewport</span></b>
 
-BloatStrip rejects bloated web wrappers (0% Chromium, 0% Electron). The interface compiles directly to native Win32 machine code rendering over hardware-accelerated DirectX 12 (`egui-wgpu`):
+BloatStrip rejects bloated web wrappers (0% Chromium, 0% Electron). The interface compiles directly to native Win32 machine code rendering over hardware-accelerated DirectX 12 (<span style='color:#c45b00;'>`egui-wgpu`</span>):
 
-<div align="center">
+<span style='color:#2980b9;'>&lt;</span><b>div</b><span style='color:#27ae60;'> align</span><span style='color:#3f8058;'>=</span><span style='color:#f44f4f;'>&quot;center&quot;</span><span style='color:#2980b9;'>&gt;</span>
 
-![BloatStrip Sovereign Ingestion Workflow](assets/dropzone.gif)
+<span style='color:#95da4c;background:#4d1f24;'>![BloatStrip Sovereign Ingestion Workflow](assets/dropzone.gif)</span>
 
-*Autonomous folder snapping: raw Takeout dropped into DROPZONE, 1,337 nodes stripped into REDUCED in milliseconds.*
+<i>*Autonomous folder snapping: raw Takeout dropped into DROPZONE, 1,337 nodes stripped into REDUCED in milliseconds.*</i>
 
-</div>
+<span style='color:#2980b9;'>&lt;/</span><b>div</b><span style='color:#2980b9;'>&gt;</span>
 
----
+<b>---</b>
 
-## 4. The Hostage Data Paradox
+<b><span style='color:#8e44ad;'>## 4. The Hostage Data Paradox</span></b>
 
-- **The Illusion of Data Portability:** Platforms offer a "Download Your Data" button that dumps an unindexed, multi-gigabyte JSON monster designed to be unsearchable by standard text editors. Loading it in VS Code or Notepad++ locks your system or crashes due to RAM exhaustion.
-- **The Secondary Surveillance Trap:** Most users turn to web-based "JSON viewers" or online parsers to read their archives—unknowingly re-uploading their entire unredacted conversational and intellectual history to another third-party cloud.
-- **Absolute Sovereign Execution:** BloatStrip is engineered from the silicon up to execute 100% air-gapped. Zero network sockets. Zero telemetry daemons. Zero cloud accounts. Your thoughts, prompts, and research never leave your workstation.
-- **Zero Shared Bloat:** No Python runtimes, no virtual environments, no Node.js dependencies, no Electron wrappers. A single, compiled Win32 native binary that runs directly on bare metal.
+<b><span style='color:#da4453;'>- </span></b><b>**The Illusion of Data Portability:**</b> Platforms offer a &quot;Download Your Data&quot; button that dumps an unindexed, multi-gigabyte JSON monster designed to be unsearchable by standard text editors. Loading it in VS Code or Notepad++ locks your system or crashes due to RAM exhaustion.
+<b><span style='color:#da4453;'>- </span></b><b>**The Secondary Surveillance Trap:**</b> Most users turn to web-based &quot;JSON viewers&quot; or online parsers to read their archives—unknowingly re-uploading their entire unredacted conversational and intellectual history to another third-party cloud.
+<b><span style='color:#da4453;'>- </span></b><b>**Absolute Sovereign Execution:**</b> BloatStrip is engineered from the silicon up to execute 100% air-gapped. Zero network sockets. Zero telemetry daemons. Zero cloud accounts. Your thoughts, prompts, and research never leave your workstation.
+<b><span style='color:#da4453;'>- </span></b><b>**Zero Shared Bloat:**</b> No Python runtimes, no virtual environments, no Node.js dependencies, no Electron wrappers. A single, compiled Win32 native binary that runs directly on bare metal.
 
----
+<b>---</b>
 
-## 5. Empirical Benchmark Telemetry
+<b><span style='color:#8e44ad;'>## 5. Empirical Benchmark Telemetry</span></b>
 
-**WORKLOAD: 8.42 GB UNINDEXED GOOGLE TAKEOUT (.JSON)**  
-*Bounded 1 MB Streaming + Rayon Parallel Batching (Intel Core i9-13900K / 64GB DDR5 / Samsung 990 PRO NVMe)*
+<b>**WORKLOAD: 8.42 GB UNINDEXED GOOGLE TAKEOUT (.JSON)**</b><span style='color:#999999;'>  </span>
+<i>*Bounded 1 MB Streaming + Rayon Parallel Batching (Intel Core i9-13900K / 64GB DDR5 / Samsung 990 PRO NVMe)*</i>
 
-<div align="center">
+<span style='color:#27ae60;'>|</span> ENGINE / RUNTIME ARCHITECTURE <span style='color:#27ae60;'>|</span> MEMORY RSS <span style='color:#27ae60;'>|</span> EXTRACTION TIME <span style='color:#27ae60;'>|</span> THROUGHPUT <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| ---:</span> <span style='color:#27ae60;'>| ---:</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**BloatStrip v2.0.0 (Rust + Rayon)**</b> <span style='color:#27ae60;'>|</span> <b>**~64 MB (Bounded Stream)**</b> <span style='color:#27ae60;'>|</span> <b>**1.82 s**</b> <span style='color:#27ae60;'>|</span> <b>**4.8 GB/s**</b> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**C / jq 1.7 (Streaming Parser)**</b> <span style='color:#27ae60;'>|</span> 8.8 GB (Heap Bloat) <span style='color:#27ae60;'>|</span> 34.10 s <span style='color:#27ae60;'>|</span> 0.24 GB/s <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Python 3.12 (`json.loads` / CPython)**</b> <span style='color:#27ae60;'>|</span> 14.2 GB (RAM Thrash) <span style='color:#27ae60;'>|</span> 87.40 s <span style='color:#27ae60;'>|</span> 0.09 GB/s <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Node.js 22 (V8 `JSON.parse` Heap)**</b> <span style='color:#27ae60;'>|</span> FATAL: Out of Memory <span style='color:#27ae60;'>|</span> CRASH (&gt;4GB limit) <span style='color:#27ae60;'>|</span> 0.00 GB/s <span style='color:#27ae60;'>|</span>
 
-![AVX2 Parallel Extraction vs. Legacy Interpreters](assets/telemetry_benchmark_table.png)
+<span style='color:#2980b9;'>&gt;</span><span style='color:#2980b9;'> </span><b><span style='color:#2980b9;'>**Architectural Note:**</span></b><span style='color:#2980b9;'> Streaming </span><span style='color:#c45b00;'>`BufReader`</span><span style='color:#2980b9;'> + </span><span style='color:#c45b00;'>`serde_json`</span><span style='color:#2980b9;'> deserialization processed in fixed parallel Rayon batches. Zero full-DOM AST allocation and zero garbage collector pause loops.</span>
 
-</div>
+<b>---</b>
 
-| ENGINE / RUNTIME ARCHITECTURE | MEMORY RSS | EXTRACTION TIME | THROUGHPUT |
-| :--- | :--- | :--- | :--- |
-| **BloatStrip v2.0.0 (Rust + Rayon)** | **~64 MB (Bounded Stream)** | **1.82 s** | **4.8 GB/s** |
-| **C / jq 1.7 (Streaming Parser)** | 8.8 GB (Heap Bloat) | 34.10 s | 0.24 GB/s |
-| **Python 3.12 (`json.loads` / CPython)** | 14.2 GB (RAM Thrash) | 87.40 s | 0.09 GB/s |
-| **Node.js 22 (V8 `JSON.parse` Heap)** | FATAL: Out of Memory | CRASH (>4GB limit) | 0.00 GB/s |
+<b><span style='color:#8e44ad;'>## 6. Technical Specifications</span></b>
 
-> **Architectural Note:** Streaming `BufReader` + `serde_json` deserialization processed in fixed parallel Rayon batches. Zero full-DOM AST allocation and zero garbage collector pause loops.
+<b><span style='color:#da4453;'>- </span></b><b>**Runtime:**</b> Native Rust Windows x64 binary (<span style='color:#c45b00;'>`opt-level = 3`</span>, stripped symbols, <span style='color:#c45b00;'>`panic = &quot;abort&quot;`</span>), Win32 DirectX 12 UI (<span style='color:#c45b00;'>`egui-wgpu`</span>).
+<b><span style='color:#da4453;'>- </span></b><b>**Network Egress:**</b> Strictly <b>**0 sockets**</b>—zero network crates linked, <span style='color:#c45b00;'>`winhttp.dll`</span> and <span style='color:#c45b00;'>`wininet.dll`</span> absent from the PE import table, zero DNS requests.
+<b><span style='color:#da4453;'>- </span></b><b>**Data Processing:**</b> Bounded 1 MB streaming traversal (<span style='color:#c45b00;'>`BufReader`</span> + <span style='color:#c45b00;'>`serde_json`</span>) with multi-threaded chunk batching via Rayon.
+<b><span style='color:#da4453;'>- </span></b><b>**Export Format:**</b> Clean, human-readable chronological Markdown (<span style='color:#c45b00;'>`U:`</span> / <span style='color:#c45b00;'>`M:`</span> turns) with metadata headers.
 
----
+<b>---</b>
 
-## 6. Technical Specifications
+<b><span style='color:#8e44ad;'>## 7. Multi-Engine Antivirus Consensus &amp; Cryptographic Integrity (v2.0.0)</span></b>
 
-- **Runtime:** Native Rust binary (`opt-level = 3`, stripped symbols, panic abort).
-- **Network Egress:** Strict zero (`0.0.0.0`). Zero network crates, zero external DNS requests.
-- **Data Processing:** Linear-time SIMD traversal with multi-threaded chunk processing via Rayon.
-- **Export Format:** Clean, human-readable chronological Markdown with metadata headers.
+Every <span style='color:#c45b00;'>`v2.0.0`</span> release binary is deterministically built, symbol-stripped, and audited across independent multi-engine threat intelligence platforms (<b>**Microsoft Security Intelligence WDSI**</b>, <b>**Kaspersky OpenTIP**</b>, <b>**VirSCAN 49/49**</b>, and <b>**VirusTotal**</b>). Official <span style='color:#c45b00;'>`v2.0.0`</span> checksums and verification receipts are published at <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>bloatstrip.com/verify</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://bloatstrip.com/verify</span><span style='color:#7a7c7d;'>)</span>.
 
----
+<b><span style='color:#8e44ad;'>### Multi-Engine Antivirus Consensus (v2.0.0 Windows x64)</span></b>
 
-## 7. Multi-Engine Antivirus Consensus & Cryptographic Integrity
+<b>**Engine 01 — Gemini Engine (`BLOATSTRIP`)**</b>
 
-Every release binary is deterministically built, symbol-stripped, and audited across independent multi-engine threat analysis clouds (**Microsoft Security Intelligence WDSI**, **Kaspersky OpenTIP**, **VirSCAN 49/49**, and **VirusTotal**). BloatStrip operates with zero network sockets, zero telemetric beacons, and zero cloud callbacks.
+<span style='color:#27ae60;'>|</span> Target Binary <span style='color:#27ae60;'>|</span> Status <span style='color:#27ae60;'>|</span> Microsoft WDSI <span style='color:#27ae60;'>|</span> Kaspersky OpenTIP <span style='color:#27ae60;'>|</span> VirSCAN (49/49) <span style='color:#27ae60;'>|</span> VirusTotal <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/30b89ae2-9ef7-4cae-b96b-b11df229afeb</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/8A50CC059E3E1732DB52448D09FEDDD85EB6651C4B805D4A2B4E6EACCB666BA8/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/8a50cc059e3e1732db52448d09feddd85eb6651c4b805d4a2b4e6eaccb666ba8</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/8a50cc059e3e1732db52448d09feddd85eb6651c4b805d4a2b4e6eaccb666ba8</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip-gemini-setup.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/1b1fbac8-3a89-43df-9ab3-7c3853e78656</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/CDF4771EDB03C0CBF1EF73DE12954C4195E721F4BD4D77F7DA54B9C33FE6D301/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/cdf4771edb03c0cbf1ef73de12954c4195e721f4bd4d77f7da54b9c33fe6d301</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/cdf4771edb03c0cbf1ef73de12954c4195e721f4bd4d77f7da54b9c33fe6d301</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`activator.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/dd51ffb8-848f-431e-b54e-432141fd9399</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/C66F6AC4A853BD316C7CEF59ABE91129FBDE91522E041EAAF3FC838F7BCC105B/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/c66f6ac4a853bd316c7cef59abe91129fbde91522e041eaaf3fc838f7bcc105b</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/c66f6ac4a853bd316c7cef59abe91129fbde91522e041eaaf3fc838f7bcc105b</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip-launcher.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/936a25c5-7351-41b0-a106-5c72a19de38c</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/9BB6876A96D4DBA19AE9BF962C0908B8B9579FD60F479C7901E725F5186CF877/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/9bb6876a96d4dba19ae9bf962c0908b8b9579fd60f479c7901e725f5186cf877</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/9bb6876a96d4dba19ae9bf962c0908b8b9579fd60f479c7901e725f5186cf877</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
 
-<div align="center">
+<b>**Engine 02 — Anthropic Engine (`BLOATSTRIP-CLAUDE`)**</b>
 
-![Multi-Engine Antivirus & SHA-256 Matrix](assets/antivirus_consensus_table.png)
+<span style='color:#27ae60;'>|</span> Target Binary <span style='color:#27ae60;'>|</span> Status <span style='color:#27ae60;'>|</span> Microsoft WDSI <span style='color:#27ae60;'>|</span> Kaspersky OpenTIP <span style='color:#27ae60;'>|</span> VirSCAN (49/49) <span style='color:#27ae60;'>|</span> VirusTotal <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/bafa57ce-c9fb-4ee1-9fe6-f5adff84645c</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/8A92387C2C5166A9113B8ACD2DEF0291A62B94481737D8E2B6F5A24BBE4A6039/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/8a92387c2c5166a9113b8acd2def0291a62b94481737d8e2b6f5a24bbe4a6039</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/8a92387c2c5166a9113b8acd2def0291a62b94481737d8e2b6f5a24bbe4a6039</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip-anthropic-setup.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/298870fe-9c90-419c-8906-920248265574</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/9F55049F1A6954550026E630310E5A45196085A95F365D62E99E534CED56795C/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/9f55049f1a6954550026e630310e5a45196085a95f365d62e99e534ced56795c</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/9f55049f1a6954550026e630310e5a45196085a95f365d62e99e534ced56795c</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`activator.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/e3adfe46-64a2-4549-92f1-d8ce24fd891a</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/F1472231DCC1414EEC1EE1F35EBC7863BB54CE067A109FFDF859DE11E317DC39/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/f1472231dcc1414eec1ee1f35ebc7863bb54ce067a109ffdf859de11e317dc39</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/f1472231dcc1414eec1ee1f35ebc7863bb54ce067a109ffdf859de11e317dc39</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip-launcher.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/9523711c-2d19-4976-bee6-7bd33ee361ca</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/C1A6E5D0B8AD9F13CEEDF1796CCAB40D4D4C4868C140B4F1A452FF35937C5666/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/c1a6e5d0b8ad9f13ceedf1796ccab40d4d4c4868c140b4f1a452ff35937c5666</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/c1a6e5d0b8ad9f13ceedf1796ccab40d4d4c4868c140b4f1a452ff35937c5666</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
 
-</div>
+<b>**Engine 03 — OpenAI Engine (`BLOATSTRIP-OPENAI`)**</b>
 
-### Multi-Engine Antivirus Consensus
+<span style='color:#27ae60;'>|</span> Target Binary <span style='color:#27ae60;'>|</span> Status <span style='color:#27ae60;'>|</span> Microsoft WDSI <span style='color:#27ae60;'>|</span> Kaspersky OpenTIP <span style='color:#27ae60;'>|</span> VirSCAN (49/49) <span style='color:#27ae60;'>|</span> VirusTotal <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/59cefbf1-0439-4ddb-82b5-c3e5e94165ee</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/675DBF02CA41FC0366E794C88364C8A45295FC94B68BA439E838902C1D37D448/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/675dbf02ca41fc0366e794c88364c8a45295fc94b68ba439e838902c1d37d448</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/675dbf02ca41fc0366e794c88364c8a45295fc94b68ba439e838902c1d37d448</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip-openai-setup.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/1b1fbac8-3a89-43df-9ab3-7c3853e78656</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/62EC731D2609422E16C6CBED52CE8DC24DFBAD279B62DCB8BB36F0BBFB2D8A81/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/62ec731d2609422e16c6cbed52ce8dc24dfbad279b62dcb8bb36f0bbfb2d8a81</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/62ec731d2609422e16c6cbed52ce8dc24dfbad279b62dcb8bb36f0bbfb2d8a81</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`activator.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/dd51ffb8-848f-431e-b54e-432141fd9399</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/9B25FB3E0B7112749F5D9CEF54212FC3267195EF330D1B8EEDA9AC87FBCA3B28/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/9b25fb3e0b7112749f5d9cef54212fc3267195ef330d1b8eeda9ac87fbca3b28</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/9b25fb3e0b7112749f5d9cef54212fc3267195ef330d1b8eeda9ac87fbca3b28</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**`bloatstrip-launcher.exe`**</b> <span style='color:#27ae60;'>|</span> <b>**100% CLEAN**</b> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>WDSI Verified →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.microsoft.com/en-us/wdsi/submission/936a25c5-7351-41b0-a106-5c72a19de38c</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>OpenTIP Safe →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://opentip.kaspersky.com/23C75B6C98EBA5CFED6B9AC5DABA96A32F6C4F8E2E54437E0FD2D2462A273789/results?tab=upload</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>49/49 Clean →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virscan.org/report/23c75b6c98eba5cfed6b9ac5daba96a32f6c4f8e2e54437e0fd2d2462a273789</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span> <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>VT Audit →</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://www.virustotal.com/gui/file/23c75b6c98eba5cfed6b9ac5daba96a32f6c4f8e2e54437e0fd2d2462a273789</span><span style='color:#7a7c7d;'>)</span> <span style='color:#27ae60;'>|</span>
 
-| Target Binary | Status | Microsoft WDSI | Kaspersky OpenTIP | VirSCAN (49/49) | VirusTotal |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`bloatstrip.exe`** | **100% CLEAN** | [WDSI Verified →](https://www.microsoft.com/en-us/wdsi/submission/eddff62a-7983-414e-b97c-1a70d80d819b) | [OpenTIP Safe →](https://opentip.kaspersky.com/40C3720ACC99798FBB0932C7E9AB912B25B3DADD288E9632B899835A7AB3A7D5/results?tab=upload) | [49/49 PDF →](docs/antivirus/VIRSCANORG-bloatstrip.pdf) | [VT Audit →](https://www.virustotal.com/gui/file/40c3720acc99798fbb0932c7e9ab912b25b3dadd288e9632b899835a7ab3a7d5) |
-| **`bloatstrip-setup.exe`** | **100% CLEAN** | [WDSI Verified →](https://www.microsoft.com/en-us/wdsi/submission/5e9eb005-761f-4fac-b1fd-1bac69da9fa8) | [OpenTIP Safe →](https://opentip.kaspersky.com/55BD1A6AC04E7231CAA86AB69289749E03673A904B2CF90575D2711F2F801AD3/results?tab=upload) | [49/49 PDF →](docs/antivirus/VIRSCANORG-bloatstrip-setup.pdf) | [VT Audit →](https://www.virustotal.com/gui/file/55bd1a6ac04e7231caa86ab69289749e03673a904b2cf90575d2711f2f801ad3) |
-| **`activator.exe`** | **100% TIER-1** | [WDSI Verified →](https://www.microsoft.com/en-us/wdsi/submission/25923753-6643-4f55-968f-4ac09dd063e9) | [OpenTIP Safe →](https://opentip.kaspersky.com/14F6DF522199ED43C90C4B18D1AC55A574405847EB1A3A38A8BC5BCDB533CF0A/results?tab=upload) | [49/49 PDF →](docs/antivirus/VIRSCANORG-activator.pdf) | [VT Audit →](https://www.virustotal.com/gui/file/14f6df522199ed43c90c4b18d1ac55a574405847eb1a3a38a8bc5bcdb533cf0a) |
+<span style='color:#2980b9;'>&lt;</span><b>details</b><span style='color:#2980b9;'>&gt;</span>
+<span style='color:#2980b9;'>&lt;</span><b>summary</b><span style='color:#2980b9;'>&gt;&lt;</span><b>strong</b><span style='color:#2980b9;'>&gt;</span>v2.0.0 SHA-256 Checksum Matrix (Windows x64 — 12 Binaries)<span style='color:#2980b9;'>&lt;/</span><b>strong</b><span style='color:#2980b9;'>&gt;&lt;/</span><b>summary</b><span style='color:#2980b9;'>&gt;</span>
 
-### Cryptographic SHA-256 Checksum Matrices (v2.0.0 Windows x64)
+<span style='color:#2980b9;'>&lt;</span><b>br</b><span style='color:#27ae60;'> </span><span style='color:#2980b9;'>/&gt;</span>
 
-**Engine 01 — Gemini Engine (`BLOATSTRIP`)**
+<span style='color:#27ae60;'>|</span> Engine <span style='color:#27ae60;'>|</span> Binary Target <span style='color:#27ae60;'>|</span> Size (Bytes) <span style='color:#27ae60;'>|</span> SHA-256 Checksum <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>| ---:</span> <span style='color:#27ae60;'>| :---</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Gemini**</b> (<span style='color:#c45b00;'>`BLOATSTRIP`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip.exe`</span> <span style='color:#27ae60;'>|</span> 13,666,816 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`8A50CC059E3E1732DB52448D09FEDDD85EB6651C4B805D4A2B4E6EACCB666BA8`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Gemini**</b> (<span style='color:#c45b00;'>`BLOATSTRIP`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip-gemini-setup.exe`</span> <span style='color:#27ae60;'>|</span> 26,129,408 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`CDF4771EDB03C0CBF1EF73DE12954C4195E721F4BD4D77F7DA54B9C33FE6D301`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Gemini**</b> (<span style='color:#c45b00;'>`BLOATSTRIP`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`activator.exe`</span> <span style='color:#27ae60;'>|</span> 11,785,728 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`C66F6AC4A853BD316C7CEF59ABE91129FBDE91522E041EAAF3FC838F7BCC105B`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Gemini**</b> (<span style='color:#c45b00;'>`BLOATSTRIP`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip-launcher.exe`</span> <span style='color:#27ae60;'>|</span> 992,256 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`9BB6876A96D4DBA19AE9BF962C0908B8B9579FD60F479C7901E725F5186CF877`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Anthropic**</b> (<span style='color:#c45b00;'>`BLOATSTRIP-CLAUDE`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip.exe`</span> <span style='color:#27ae60;'>|</span> 11,976,704 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`8A92387C2C5166A9113B8ACD2DEF0291A62B94481737D8E2B6F5A24BBE4A6039`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Anthropic**</b> (<span style='color:#c45b00;'>`BLOATSTRIP-CLAUDE`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip-anthropic-setup.exe`</span> <span style='color:#27ae60;'>|</span> 25,263,104 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`9F55049F1A6954550026E630310E5A45196085A95F365D62E99E534CED56795C`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Anthropic**</b> (<span style='color:#c45b00;'>`BLOATSTRIP-CLAUDE`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`activator.exe`</span> <span style='color:#27ae60;'>|</span> 11,785,728 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`F1472231DCC1414EEC1EE1F35EBC7863BB54CE067A109FFDF859DE11E317DC39`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**Anthropic**</b> (<span style='color:#c45b00;'>`BLOATSTRIP-CLAUDE`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip-launcher.exe`</span> <span style='color:#27ae60;'>|</span> 992,256 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`C1A6E5D0B8AD9F13CEEDF1796CCAB40D4D4C4868C140B4F1A452FF35937C5666`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**OpenAI**</b> (<span style='color:#c45b00;'>`BLOATSTRIP-OPENAI`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip.exe`</span> <span style='color:#27ae60;'>|</span> 11,990,016 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`675DBF02CA41FC0366E794C88364C8A45295FC94B68BA439E838902C1D37D448`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**OpenAI**</b> (<span style='color:#c45b00;'>`BLOATSTRIP-OPENAI`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip-openai-setup.exe`</span> <span style='color:#27ae60;'>|</span> 25,275,904 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`62EC731D2609422E16C6CBED52CE8DC24DFBAD279B62DCB8BB36F0BBFB2D8A81`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**OpenAI**</b> (<span style='color:#c45b00;'>`BLOATSTRIP-OPENAI`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`activator.exe`</span> <span style='color:#27ae60;'>|</span> 11,785,728 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`9B25FB3E0B7112749F5D9CEF54212FC3267195EF330D1B8EEDA9AC87FBCA3B28`</span> <span style='color:#27ae60;'>|</span>
+<span style='color:#27ae60;'>|</span> <b>**OpenAI**</b> (<span style='color:#c45b00;'>`BLOATSTRIP-OPENAI`</span>) <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`bloatstrip-launcher.exe`</span> <span style='color:#27ae60;'>|</span> 992,256 <span style='color:#27ae60;'>|</span> <span style='color:#c45b00;'>`23C75B6C98EBA5CFED6B9AC5DABA96A32F6C4F8E2E54437E0FD2D2462A273789`</span> <span style='color:#27ae60;'>|</span>
 
-| Binary Target | Byte Size | SHA-256 Checksum |
-| :--- | :--- | :--- |
-| **`bloatstrip.exe`** | 13,666,816 B | `8A50CC059E3E1732DB52448D09FEDDD85EB6651C4B805D4A2B4E6EACCB666BA8` |
-| **`bloatstrip-gemini-setup.exe`** | 26,129,408 B | `CDF4771EDB03C0CBF1EF73DE12954C4195E721F4BD4D77F7DA54B9C33FE6D301` |
-| **`activator.exe`** | 11,785,728 B | `C66F6AC4A853BD316C7CEF59ABE91129FBDE91522E041EAAF3FC838F7BCC105B` |
-| **`bloatstrip-launcher.exe`** | 992,256 B | `9BB6876A96D4DBA19AE9BF962C0908B8B9579FD60F479C7901E725F5186CF877` |
+<span style='color:#2980b9;'>&lt;/</span><b>details</b><span style='color:#2980b9;'>&gt;</span>
 
-**Engine 02 — Anthropic Engine (`BLOATSTRIP-CLAUDE`)**
+<b><span style='color:#8e44ad;'>### Independent Air-Gap Verification</span></b>
 
-| Binary Target | Byte Size | SHA-256 Checksum |
-| :--- | :--- | :--- |
-| **`bloatstrip.exe`** | 11,976,704 B | `8A92387C2C5166A9113B8ACD2DEF0291A62B94481737D8E2B6F5A24BBE4A6039` |
-| **`bloatstrip-anthropic-setup.exe`** | 25,263,104 B | `9F55049F1A6954550026E630310E5A45196085A95F365D62E99E534CED56795C` |
-| **`activator.exe`** | 11,785,728 B | `F1472231DCC1414EEC1EE1F35EBC7863BB54CE067A109FFDF859DE11E317DC39` |
-| **`bloatstrip-launcher.exe`** | 992,256 B | `C1A6E5D0B8AD9F13CEEDF1796CCAB40D4D4C4868C140B4F1A452FF35937C5666` |
-
-**Engine 03 — OpenAI Engine (`BLOATSTRIP-OPENAI`)**
-
-| Binary Target | Byte Size | SHA-256 Checksum |
-| :--- | :--- | :--- |
-| **`bloatstrip.exe`** | 11,990,016 B | `675DBF02CA41FC0366E794C88364C8A45295FC94B68BA439E838902C1D37D448` |
-| **`bloatstrip-openai-setup.exe`** | 25,275,904 B | `62EC731D2609422E16C6CBED52CE8DC24DFBAD279B62DCB8BB36F0BBFB2D8A81` |
-| **`activator.exe`** | 11,785,728 B | `9B25FB3E0B7112749F5D9CEF54212FC3267195EF330D1B8EEDA9AC87FBCA3B28` |
-| **`bloatstrip-launcher.exe`** | 992,256 B | `23C75B6C98EBA5CFED6B9AC5DABA96A32F6C4F8E2E54437E0FD2D2462A273789` |
-
-Live v2.0.0 SHA-256 checksums and machine-readable verification manifests are published in [`docs/verification/SHA256_CHECKSUMS.txt`](docs/verification/SHA256_CHECKSUMS.txt) and at [https://bloatstrip.com/verify](https://bloatstrip.com/verify).
-
-### Independent Verification & Reproducible Benchmarks
-- **Offline Integrity & Socket Auditor:** [`docs/verification/verify_offline.ps1`](docs/verification/verify_offline.ps1) verifies PE SHA-256 checksums against `v2.0.0`, confirms `winhttp.dll` and `wininet.dll` are completely absent (`False`), and queries live TCP sockets via `Get-NetTCPConnection`.
-- **Interpreter OOM Reproducer:** [`docs/verification/stress_oom_repro.mjs`](docs/verification/stress_oom_repro.mjs) generates a synthetic multi-hundred-MB / GB Takeout-shaped JSON workload locally so anyone can measure `JSON.parse()` heap bloat and V8 memory crashes on commodity hardware.
-- **Sysinternals Procmon Kernel Filter:** Filter `Process Name is bloatstrip.exe` and `Category is Network` $\rightarrow$ **0 events** logged across full process lifecycle.
-
----
-
-## 8. Official Portal
-
-Official workstation licenses, Noise-to-Signal Compiler telemetry, custom engineering builds, and SHA-256 release verification:  
-👉 **[https://bloatstrip.com](https://bloatstrip.com)** | **[Telemetry](https://bloatstrip.com/telemetry)** | **[Verify](https://bloatstrip.com/verify)** | **[Custom Builds](https://bloatstrip.com/custom)**
+<b><span style='color:#da4453;'>- </span></b><b>**PowerShell SHA-256 Audit:**</b> Run <span style='color:#c45b00;'>`Get-FileHash -Algorithm SHA256`</span> against any installed binary under <span style='color:#c45b00;'>`%LOCALAPPDATA%\Programs\BloatStrip\`</span> and compare directly against the matrix above or <span style='color:#7a7c7d;'>[</span><span style='color:#27ae60;'>bloatstrip.com/verify</span><span style='color:#7a7c7d;'>](</span><span style='color:#7a7c7d;'>https://bloatstrip.com/verify</span><span style='color:#7a7c7d;'>)</span>.
+<b><span style='color:#da4453;'>- </span></b><b>**Sysinternals Procmon Kernel Filter:**</b> Filter <span style='color:#c45b00;'>`Process Name is bloatstrip.exe`</span> and <span style='color:#c45b00;'>`Category is Network`</span> → <b>**0 events**</b> logged across the full process lifecycle.
+</pre>
