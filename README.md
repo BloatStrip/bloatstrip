@@ -39,7 +39,7 @@ Uploading multi-gigabyte exports to third-party web converters is an immediate d
 
 | Input Vector (`91.4%` Wrapper & Metadata Overhead) | Dissected Output (`100%` Chronological Context Signal) |
 | :--- | :--- |
-| Escaped HTML DOM wrappers (`<div class="markdown-main-panel">...`), orphaned regeneration branches, tool-call trace noise, and deeply nested UUID dictionaries (`mapping` / `parent_message_uuid`). | Deterministic, chronological **`U:` (User)** and **`M:` (Model)** Markdown shards ready for **Obsidian**, **Notion**, e-discovery review, or local **RAG / QLoRA fine-tuning pipelines**. |
+| Escaped HTML DOM wrappers (`<div class="markdown-main-panel">...`), orphaned regeneration branches, tool-call trace noise, and deeply nested UUID dictionaries (`mapping` / `parent_message_uuid`). | Deterministic, chronological **`U:` (User)** and **`M:` (Model)** Markdown shards ready for **Obsidian**, **Notion**, e-discovery review, or local **local RAG pipelines**. |
 
 ---
 
