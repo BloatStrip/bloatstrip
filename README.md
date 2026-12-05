@@ -93,7 +93,7 @@ Every `v2.0.0` release binary is deterministically built, symbol-stripped, and a
 
 ### Multi-Engine Antivirus Consensus (v2.0.0 Windows x64)
 
-**Engine 01 — Gemini Engine (`BLOATSTRIP`)**
+**Engine 01 — Gemini Engine (`BLOATSTRIP - GEMINI ENGINE`)**
 
 | Target Binary | Status | Microsoft WDSI | Kaspersky OpenTIP | VirSCAN (49/49) | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -102,7 +102,7 @@ Every `v2.0.0` release binary is deterministically built, symbol-stripped, and a
 | **`activator.exe`** | **100% CLEAN** | [WDSI Verified →](https://www.microsoft.com/en-us/wdsi/submission/dd51ffb8-848f-431e-b54e-432141fd9399) | [OpenTIP Safe →](https://opentip.kaspersky.com/C66F6AC4A853BD316C7CEF59ABE91129FBDE91522E041EAAF3FC838F7BCC105B/results?tab=upload) | [49/49 Clean →](https://www.virscan.org/report/c66f6ac4a853bd316c7cef59abe91129fbde91522e041eaaf3fc838f7bcc105b) | [VT Audit →](https://www.virustotal.com/gui/file/c66f6ac4a853bd316c7cef59abe91129fbde91522e041eaaf3fc838f7bcc105b) |
 | **`bloatstrip-launcher.exe`** | **100% CLEAN** | [WDSI Verified →](https://www.microsoft.com/en-us/wdsi/submission/936a25c5-7351-41b0-a106-5c72a19de38c) | [OpenTIP Safe →](https://opentip.kaspersky.com/9BB6876A96D4DBA19AE9BF962C0908B8B9579FD60F479C7901E725F5186CF877/results?tab=upload) | [49/49 Clean →](https://www.virscan.org/report/9bb6876a96d4dba19ae9bf962c0908b8b9579fd60f479c7901e725f5186cf877) | [VT Audit →](https://www.virustotal.com/gui/file/9bb6876a96d4dba19ae9bf962c0908b8b9579fd60f479c7901e725f5186cf877) |
 
-**Engine 02 — Anthropic Engine (`BLOATSTRIP-CLAUDE`)**
+**Engine 02 — Anthropic Engine (`BLOATSTRIP-ANTHROPIC ENGINE`)**
 
 | Target Binary | Status | Microsoft WDSI | Kaspersky OpenTIP | VirSCAN (49/49) | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -111,7 +111,7 @@ Every `v2.0.0` release binary is deterministically built, symbol-stripped, and a
 | **`activator.exe`** | **100% CLEAN** | [WDSI Verified →](https://www.microsoft.com/en-us/wdsi/submission/e3adfe46-64a2-4549-92f1-d8ce24fd891a) | [OpenTIP Safe →](https://opentip.kaspersky.com/F1472231DCC1414EEC1EE1F35EBC7863BB54CE067A109FFDF859DE11E317DC39/results?tab=upload) | [49/49 Clean →](https://www.virscan.org/report/f1472231dcc1414eec1ee1f35ebc7863bb54ce067a109ffdf859de11e317dc39) | [VT Audit →](https://www.virustotal.com/gui/file/f1472231dcc1414eec1ee1f35ebc7863bb54ce067a109ffdf859de11e317dc39) |
 | **`bloatstrip-launcher.exe`** | **100% CLEAN** | [WDSI Verified →](https://www.microsoft.com/en-us/wdsi/submission/9523711c-2d19-4976-bee6-7bd33ee361ca) | [OpenTIP Safe →](https://opentip.kaspersky.com/C1A6E5D0B8AD9F13CEEDF1796CCAB40D4D4C4868C140B4F1A452FF35937C5666/results?tab=upload) | [49/49 Clean →](https://www.virscan.org/report/c1a6e5d0b8ad9f13ceedf1796ccab40d4d4c4868c140b4f1a452ff35937c5666) | [VT Audit →](https://www.virustotal.com/gui/file/c1a6e5d0b8ad9f13ceedf1796ccab40d4d4c4868c140b4f1a452ff35937c5666) |
 
-**Engine 03 — OpenAI Engine (`BLOATSTRIP-OPENAI`)**
+**Engine 03 — OpenAI Engine (`BLOATSTRIP-OPENAI ENGINE`)**
 
 | Target Binary | Status | Microsoft WDSI | Kaspersky OpenTIP | VirSCAN (49/49) | VirusTotal |
 | :--- | :--- | :--- | :--- | :--- | :--- |
