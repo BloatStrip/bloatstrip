@@ -45,9 +45,13 @@ BloatStrip rejects bloated web wrappers (0% Chromium, 0% Electron). The interfac
 
 <div align="center">
 
+![BloatStrip Native Win32 DirectX 12 GUI v2.0](assets/gui.png)
+
+<br />
+
 ![BloatStrip Sovereign Ingestion Workflow](assets/dropzone.gif)
 
-*Autonomous folder snapping: raw Takeout dropped into DROPZONE, 1,337 nodes stripped into REDUCED in milliseconds.*
+*Native Win32 DirectX 12 desktop viewport (`CORE v2.0`, 0 B outbound) and autonomous folder snapping: raw Takeout dropped into DROPZONE, 1,337 nodes stripped into REDUCED in milliseconds.*
 
 </div>
 
@@ -66,6 +70,12 @@ BloatStrip rejects bloated web wrappers (0% Chromium, 0% Electron). The interfac
 
 **WORKLOAD: 8.42 GB UNINDEXED GOOGLE TAKEOUT (.JSON)**  
 *Bounded 1 MB Streaming + Rayon Parallel Batching (Intel Core i9-13900K / 64GB DDR5 / Samsung 990 PRO NVMe)*
+
+<div align="center">
+
+![AVX2 Parallel Extraction vs. Legacy Interpreters](assets/telemetry_benchmark_table.png)
+
+</div>
 
 | ENGINE / RUNTIME ARCHITECTURE | MEMORY RSS | EXTRACTION TIME | THROUGHPUT |
 | :--- | :--- | ---: | ---: |
@@ -90,6 +100,12 @@ BloatStrip rejects bloated web wrappers (0% Chromium, 0% Electron). The interfac
 ## 7. Multi-Engine Antivirus Consensus & Cryptographic Integrity (v2.0.0)
 
 Every `v2.0.0` release binary is deterministically built, symbol-stripped, and audited across independent multi-engine threat intelligence platforms (**Microsoft Security Intelligence WDSI**, **Kaspersky OpenTIP**, **VirSCAN 49/49**, and **VirusTotal**). Official `v2.0.0` checksums and verification receipts are published at [bloatstrip.com/verify](https://bloatstrip.com/verify).
+
+<div align="center">
+
+![Multi-Engine Antivirus Consensus & SHA-256 Matrix](assets/antivirus_consensus_table.png)
+
+</div>
 
 ### Multi-Engine Antivirus Consensus (v2.0.0 Windows x64)
 
