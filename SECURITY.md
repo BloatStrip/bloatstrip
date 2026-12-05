@@ -79,4 +79,4 @@ Get-FileHash -Algorithm SHA256 .\BloatStrip-*-Setup.exe
 Get-ChildItem "$env:LOCALAPPDATA\Programs\BloatStrip\*\*.exe" -ErrorAction SilentlyContinue | Get-FileHash -Algorithm SHA256
 ```
 
-**Threat-Intelligence Context (`VirusTotal 66 / 70`):** All Tier-1 enterprise vendors (Microsoft Defender / WDSI `4/4` whitelisted, Kaspersky OpenTIP `100% Safe`, VirSCAN `49/49`, Bitdefender, Sophos, ESET) report **0 detections**. Occasional detections from 1–4 low-tier generic heuristic engines are standard false positives triggered by unsigned, statically linked Rust/LZ4 self-extracting PE binaries.
+**Threat-Intelligence Context (`VirusTotal 66 / 70`):** All Tier-1 enterprise vendors (Microsoft Defender / WDSI `4/4` whitelisted, Kaspersky OpenTIP, VirSCAN `49/49`, Bitdefender, Sophos, ESET) report **0 Tier-1 Detections**. Occasional detections from 1–4 low-tier generic heuristic engines are standard false positives triggered by unsigned, statically linked Rust/LZ4 self-extracting PE binaries.

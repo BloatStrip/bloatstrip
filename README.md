@@ -27,7 +27,7 @@ Uploading multi-gigabyte exports to third-party web converters is an immediate d
 - **Two Separate Security Boundaries (0 Sockets in Shipped Binaries):**
   1. **Browser Provisioning (One-Time License Minting):** Run `activator.exe` offline on the target workstation to read its 64-hex Motherboard UUID, submit your License ID + UUID via **any web browser** to `https://bloatstrip.com/activate` (via `2A. OPEN ACTIVATION PORTAL` shell URL handoff or `2B. COPY INTRANET PORTAL LINK` for air-gapped transfer) to mint an Ed25519-signed `license.sig`, and transfer `license.sig` to the workstation.
   2. **Shipped Binaries (Strict Zero-Egress Runtime):** `bloatstrip.exe`, `activator.exe`, `bloatstrip-launcher.exe`, and all `BloatStrip-*-Setup.exe` installers compile with **zero HTTP/TLS client crates**, have **`winhttp.dll` and `wininet.dll` physically absent from their PE32+ Import Address Tables**, and open **zero sockets** across installation, offline Ed25519 signature verification, and export compilation.
-- **User-Space Install & Instant Memory Zeroize:** Installs directly to `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` (`Gemini Engine`, `Claude Engine`, `OpenAI Engine`) with **zero UAC elevation**, featuring a synchronous DirectX 12 panic switch that halts worker threads and overwrites memory buffers via `zeroize`.
+- **User-Space Install & Synchronous Process Halt:** Installs directly to `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` (`Gemini Engine`, `Claude Engine`, `OpenAI Engine`) with **zero UAC elevation**, featuring a synchronous DirectX 12 `TERMINATE ENGINE` switch (`std::process::exit(0)`) halting active workers while sensitive license buffers are wiped via `zeroize`.
 
 ---
 
@@ -59,9 +59,9 @@ Each LLM provider serializes history into a fundamentally different data structu
   <img src="assets/dropzone.gif" alt="BloatStrip Dropzone Streaming Execution" width="100%" />
 </div>
 
-- **0% Chromium / 0% Electron / 0% WebView2:** Rendered natively via pure Rust `egui` + `eframe` over `wgpu` (**DirectX 12**). Cold boots in `< 2 ms` at `< 25 MB` idle RAM.
+- **0% Chromium / 0% Electron / 0% WebView2:** Rendered natively via pure Rust `egui` + `eframe` over `wgpu` (**DirectX 12**)—native Win32 startup with zero Chromium, Node, or V8 runtime overhead.
 - **Deterministic 3-Stage Pipeline:** Drop multi-GB `.json` or `.jsonl` exports into `DROPZONE/` $\rightarrow$ parallel AVX2 Rayon workers stream and prune in bounded `1 MiB` ring buffers $\rightarrow$ clean `.md` shards emit directly into `REDUCED/`.
-- **Hardware Panic Switch (`INSTANT ZEROIZE`):** Synchronously terminates active Rayon worker threads and zeroes heap/stack buffers via volatile `zeroize` overwrites.
+- **Synchronous Termination Switch (`TERMINATE ENGINE`):** Immediately halts active Rayon worker threads via synchronous process exit (`std::process::exit(0)`); sensitive license buffers are wiped via `zeroize`.
 
 ---
 
@@ -89,7 +89,7 @@ Full methodology and memory telemetry: **[https://bloatstrip.com/benchmarks](htt
 - **Target OS & Binary Format:** Windows 10 / 11 x64 (`PE32+` native executables, user-space `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` installation across `Gemini Engine`, `Claude Engine`, and `OpenAI Engine`; zero UAC/Admin elevation required).
 - **Streaming Memory Model:** `1 MiB` bounded `serde_json` `SeqAccess` / `MapAccess` lexer; zero full-DOM allocation (`~64 MB` peak RSS regardless of input file size).
 - **Parallelism & SIMD:** `Rayon` work-stealing threadpool + `AVX2` vectorized string/HTML scanning.
-- **Graphics Backend:** Pure Rust `egui` / `eframe` over `wgpu` (**DirectX 12**); `< 2 ms` cold boot, `< 25 MB` idle RSS.
+- **Graphics Backend:** Pure Rust `egui` / `eframe` over `wgpu` (**DirectX 12**); native Win32 immediate-mode rendering with zero DOM tree retention or Electron/V8 runtime overhead.
 - **Network Egress & Binary Isolation:** Strictly **0 sockets opened** across all shipped executables (`bloatstrip.exe`, `activator.exe`, `bloatstrip-launcher.exe`, and `BloatStrip-*-Setup.exe`)—zero HTTP/TLS client crates linked, `winhttp.dll` and `wininet.dll` physically absent from PE32+ Import Address Tables. One-time Ed25519 `license.sig` minting occurs exclusively in the user's web browser at `https://bloatstrip.com/activate`, and `activator.exe` verifies `license.sig` strictly offline via `ed25519-dalek`. See [SECURITY.md](SECURITY.md) for the full boundary specification.
 
 ---
@@ -100,7 +100,7 @@ Full methodology and memory telemetry: **[https://bloatstrip.com/benchmarks](htt
   <img src="assets/antivirus_consensus_table.png" alt="Multi-Engine Antivirus & SHA-256 Consensus Matrix" width="100%" />
 </div>
 
-Every shipped executable is audited across **Microsoft Defender WDSI (`4/4` Whitelisted)**, **Kaspersky OpenTIP (`100% Safe`)**, **VirSCAN (`49/49`)**, and **VirusTotal (`66/70` — 0 Tier-1 flags across Microsoft, Kaspersky, Bitdefender, Sophos, and ESET)**. Occasional detections on 1–4 low-tier generic heuristic engines reflect unsigned, statically linked Rust/LZ4 self-extracting PE binaries rather than malicious behavior.
+Every shipped executable carries **0 Tier-1 Detections** across **Microsoft Defender WDSI (`4/4` Whitelisted)**, **Kaspersky OpenTIP**, **VirSCAN (`49/49`)**, Bitdefender, Sophos, and ESET (**VirusTotal `66/70`**). Occasional detections on 1–4 low-tier generic heuristic engines reflect unsigned, statically linked Rust/LZ4 self-extracting PE binaries rather than malicious behavior.
 
 Machine-readable manifest synced with `/verify`: **[https://bloatstrip.com/SHA256SUMS.txt](https://bloatstrip.com/SHA256SUMS.txt)**
 
@@ -108,7 +108,7 @@ Machine-readable manifest synced with `/verify`: **[https://bloatstrip.com/SHA25
 ```powershell
 dumpbin /imports "$env:LOCALAPPDATA\Programs\BloatStrip\Gemini Engine\bloatstrip.exe" | Select-String -Pattern "winhttp|wininet"
 ```
-> *Note: `ws2_32.dll` appears in the PE import table as a standard Rust `std`/MinGW CRT baseline import; zero WinHTTP/WinINet DLLs are linked and zero sockets are opened at runtime (verifiable via Sysinternals `Procmon` / Windows `pktmon`).*
+> *Note: `ws2_32.dll` appears in the PE32+ import table as a standard Rust `std`/MinGW CRT baseline import; `winhttp.dll` and `wininet.dll` are absent and zero sockets are opened at runtime (verifiable via Sysinternals `Procmon` / `pktmon`).*
 
 Full PE header, Sysinternals `Procmon` (split `TCP`/`UDP` rules), Windows `pktmon`, and PowerShell socket audit procedures: **[https://bloatstrip.com/audit](https://bloatstrip.com/audit)** · **[SECURITY.md](SECURITY.md)**
 
