@@ -12,14 +12,14 @@
 
 BloatStrip enforces a strict separation between one-time browser provisioning and zero-egress local binary execution:
 
-1. **Boundary 01 — One-Time Browser Provisioning (`/activate`):**
-   - `activator.exe` reads the target workstation's 64-hex Motherboard UUID strictly offline.
-   - To mint an Ed25519-signed `license.sig`, the operator submits the 64-hex License ID and 64-hex Motherboard UUID via **any web browser** to `https://bloatstrip.com/activate` (either by opening the URL in the local browser or copying the intranet portal URL to a separate internet-connected device for air-gapped transfer).
+1. **Boundary 01 — One-Time Browser License Minting (Offline-Transferable):**
+   - `activator.exe` reads the target workstation's 64-hex hardware fingerprint (Motherboard UUID + CPUID hash) strictly offline.
+   - To mint an Ed25519-signed `license.sig`, the operator submits the 64-hex License ID and 64-hex hardware fingerprint via **any web browser** to the post-purchase activation portal (either by opening the URL in the local browser or copying the intranet portal URL to a separate internet-connected device for air-gapped transfer).
    - `activator.exe` itself contains **zero HTTP/TLS client crates** and initiates **zero outbound network connections**.
 2. **Boundary 02 — Zero-Egress Runtime Binaries (Local Execution):**
    - All shipped executables (`bloatstrip.exe`, `activator.exe`, `bloatstrip-launcher.exe`, and `BloatStrip-*-Setup.exe`) operate strictly offline across installation, Ed25519 signature verification (`ed25519-dalek`), and multi-GB JSON-to-Markdown compilation.
    - Zero sockets are opened, zero DNS lookups occur, and zero user export bytes or metadata leave local RAM/disk.
-   - Pressing **INSTANT ZEROIZE** in `bloatstrip.exe` synchronously halts Rayon worker threads and overwrites active heap/stack buffers via `zeroize`.
+   - Pressing **TERMINATE ENGINE** in `bloatstrip.exe` synchronously halts active workers (`std::process::exit(0)`); sensitive license and regex buffers are wiped in-place via `zeroize` immediately after startup verification.
 
 ---
 
