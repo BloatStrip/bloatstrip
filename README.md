@@ -76,7 +76,7 @@ Benchmark executed on an `8.42 GB` unindexed Google Takeout `.json` corpus (`Win
 | Parser / Runtime Architecture | Input Payload | Peak Memory (RSS) | Execution Time | Sustained Throughput (`size / time`) | Execution Outcome |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **BloatStrip v2.0.0 (`Rust + Rayon AVX2`)** | **`8.42 GB`** | **`~64 MB` ($O(1)$)** | **`1.82 s`** | **`4.63 GB/s`** | **Deterministic `U:` / `M:` Markdown** |
-| `C / jq 1.7` (Streaming Parser) | `8.42 GB` | `8.8 GB` (Heap Bloat) | `34.10 s` | `0.25 GB/s` | Leaves raw HTML & unpruned DAG branches |
+| `C / jq 1.7` (Default DOM Parser) | `8.42 GB` | `8.8 GB` (Heap Bloat) | `34.10 s` | `0.25 GB/s` | Leaves raw HTML & unpruned DAG branches |
 | `Python 3.12` (`json.loads` / CPython) | `8.42 GB` | `14.2 GB` (RAM Thrash) | `87.40 s` | `0.10 GB/s` | Extreme object-heap amplification |
 | `Node.js 22` (`V8 JSON.parse` Heap) | `8.42 GB` | `FATAL: Out of Memory` | `CRASH (>4GB limit)` | `0.00 GB/s` | Fatal V8 heap limit OOM termination |
 
