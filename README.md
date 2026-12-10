@@ -22,8 +22,8 @@ Uploading multi-gigabyte exports to third-party web converters is an immediate d
 
 **BloatStrip v2.0.0** is an air-gapped, native Windows x64 (`PE32+`) Noise-to-Signal Compiler built in bare-metal **Rust + Rayon AVX2 + DirectX 12 (`egui`)**:
 
-- **4.63 GB/s in ~64 MB Flat RSS:** A bounded `1 MiB` `serde_json` `SeqAccess` streaming visitor processes `8.42 GB` in `1.82 seconds` (`8.42 / 1.82 = 4.63 GB/s`) without constructing an in-memory DOM AST.
-- **91.4% Wrapper & DAG Bloat Stripped:** Strips escaped HTML DOM strings (`safeHtmlItem`), prunes dead regeneration branches from cyclic/branched conversation DAGs (`parent_message_uuid` / `mapping` trees), and outputs clean, chronological `U:` / `M:` Markdown shards.
+- **4.63 GB/s in ~64 MB Flat RSS:** Bounded `1 MiB` streaming ingestion processes `8.42 GB` in `1.82 seconds` (`8.42 / 1.82 = 4.63 GB/s`) without constructing an in-memory DOM AST.
+- **91.4% Wrapper & Graph Bloat Stripped:** Excises HTML wrapper noise, non-text trace overhead, and orphaned regeneration branches across branched conversation exports, emitting clean chronological `U:` / `M:` Markdown shards.
 - **Two Separate Security Boundaries (0 Sockets in Shipped Binaries):**
   1. **One-Time Browser License Minting (Offline-Transferable):** Run `activator.exe` strictly offline on the target workstation to read its 64-hex hardware fingerprint (Motherboard UUID + CPUID hash), submit your License ID + fingerprint via **any web browser** to the post-purchase activation portal (via `2A. OPEN ACTIVATION PORTAL` shell URL handoff or `2B. COPY INTRANET PORTAL LINK` for air-gapped transfer) to mint an Ed25519-signed `license.sig`, and transfer `license.sig` to the workstation.
   2. **Shipped Binaries (Strict Zero-Egress Runtime):** `bloatstrip.exe`, `activator.exe`, `bloatstrip-launcher.exe`, and all `BloatStrip-*-Setup.exe` installers compile with **zero HTTP/TLS client crates**, have **`winhttp.dll` and `wininet.dll` physically absent from their PE32+ Import Address Tables**, and open **zero sockets** across installation, offline Ed25519 signature verification, and export compilation.
@@ -45,9 +45,9 @@ Each LLM provider serializes history into a fundamentally different data structu
 
 | SKU | Target Export Schema | Core Extraction & Pruning Mechanics |
 | :--- | :--- | :--- |
-| **Engine 01 // Gemini** | Google Takeout<br>`MyActivity.json` / `.jsonl` | Strips escaped `safeHtmlItem` HTML DOM trees, isolates prompt/response pairs, and reconstructs chronological threads grouped by URL hash. |
-| **Engine 02 // Anthropic** | Claude Export<br>`conversations.json` / `.jsonl` | Traverses `chat_messages` arrays, resolves active-branch `parent_message_uuid` chains, and filters non-text content blocks. |
-| **Engine 03 // OpenAI** | ChatGPT Export<br>`conversations.json` | Linearizes cyclic/branched `mapping` node dictionaries from root to active leaf while stripping hidden system/tool trace bloat. |
+| **Engine 01 // Gemini** | Google Takeout<br>`MyActivity.json` / `.jsonl` | Strips escaped HTML wrapper bloat, isolates prompt/response pairs, and reconstructs chronological conversation threads. |
+| **Engine 02 // Anthropic** | Claude Export<br>`conversations.json` / `.jsonl` | Resolves active conversation threads, prunes non-text overhead, and emits clean chronological Markdown. |
+| **Engine 03 // OpenAI** | ChatGPT Export<br>`conversations.json` | Linearizes branched conversation trees from root to active leaf while stripping hidden system/tool trace bloat. |
 
 ---
 
@@ -87,7 +87,7 @@ Full methodology and memory telemetry: **[https://bloatstrip.com/benchmarks](htt
 ## 06 // TECHNICAL SPECIFICATIONS
 
 - **Target OS & Binary Format:** Windows 10 / 11 x64 (`PE32+` native executables, user-space `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` installation across `Gemini Engine`, `Claude Engine`, and `OpenAI Engine`; zero UAC/Admin elevation required).
-- **Streaming Memory Model:** `1 MiB` bounded `serde_json` `SeqAccess` / `MapAccess` lexer; zero full-DOM allocation (`~64 MB` peak RSS regardless of input file size).
+- **Streaming Memory Model:** Bounded `1 MiB` native streaming I/O; zero full-DOM allocation (`~64 MB` peak RSS regardless of input file size).
 - **Parallelism & SIMD:** `Rayon` work-stealing threadpool + `AVX2` vectorized string/HTML scanning.
 - **Graphics Backend:** Pure Rust `egui` / `eframe` over `wgpu` (**DirectX 12**); native Win32 immediate-mode rendering with zero DOM tree retention or Electron/V8 runtime overhead.
 - **Network Egress & Binary Isolation:** Strictly **0 sockets opened** across all shipped executables (`bloatstrip.exe`, `activator.exe`, `bloatstrip-launcher.exe`, and `BloatStrip-*-Setup.exe`)—zero HTTP/TLS client crates linked, `winhttp.dll` and `wininet.dll` physically absent from PE32+ Import Address Tables. One-time Ed25519 `license.sig` minting occurs exclusively in the user's web browser via the post-purchase activation portal, and `activator.exe` verifies `license.sig` strictly offline via `ed25519-dalek`. See [SECURITY.md](SECURITY.md) for the full boundary specification.
