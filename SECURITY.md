@@ -34,7 +34,7 @@ All 12 shipped release binaries across the Gemini, Anthropic, and OpenAI engines
 # Expected output: empty (zero winhttp.dll / wininet.dll imports)
 dumpbin /imports "$env:LOCALAPPDATA\Programs\BloatStrip\Gemini Engine\bloatstrip.exe" | Select-String -Pattern "winhttp|wininet"
 ```
-*(Substitute `Claude Engine` or `OpenAI Engine`, or inspect `activator.exe` / `bloatstrip-launcher.exe` / `BloatStrip-*-Setup.exe`.)*
+*(Substitute `Anthropic Engine` or `OpenAI Engine`, or inspect `activator.exe` / `bloatstrip-launcher.exe` / `BloatStrip-*-Setup.exe`.)*
 
 ### 2. Sysinternals Procmon Filter (`Ctrl+L` Before Running)
 Configure four separate `Include` rules and enable **only** the **Show Network Activity** toolbar toggle (disable Registry, File System, and Process icons):

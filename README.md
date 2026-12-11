@@ -27,7 +27,7 @@ Uploading multi-gigabyte exports to third-party web converters is an immediate d
 - **Two Separate Security Boundaries (0 Sockets in Shipped Binaries):**
   1. **One-Time Browser License Minting (Offline-Transferable):** Run `activator.exe` strictly offline on the target workstation to read its 64-hex hardware fingerprint (Motherboard UUID + CPUID hash), submit your License ID + fingerprint via **any web browser** to the post-purchase activation portal (via `2A. OPEN ACTIVATION PORTAL` shell URL handoff or `2B. COPY INTRANET PORTAL LINK` for air-gapped transfer) to mint an Ed25519-signed `license.sig`, and transfer `license.sig` to the workstation.
   2. **Shipped Binaries (Strict Zero-Egress Runtime):** `bloatstrip.exe`, `activator.exe`, `bloatstrip-launcher.exe`, and all `BloatStrip-*-Setup.exe` installers compile with **zero HTTP/TLS client crates**, have **`winhttp.dll` and `wininet.dll` physically absent from their PE32+ Import Address Tables**, and open **zero sockets** across installation, offline Ed25519 signature verification, and export compilation.
-- **User-Space Install & Synchronous Process Halt:** Installs directly to `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` (`Gemini Engine`, `Claude Engine`, `OpenAI Engine`) with **zero UAC elevation**, featuring a synchronous DirectX 12 `TERMINATE ENGINE` switch (`std::process::exit(0)`) halting active workers; sensitive license and regex buffers are wiped in-place via `zeroize` immediately after startup verification.
+- **User-Space Install & Synchronous Process Halt:** Installs directly to `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` (`Gemini Engine`, `Anthropic Engine`, `OpenAI Engine`) with **zero UAC elevation**, featuring a synchronous DirectX 12 `TERMINATE ENGINE` switch (`std::process::exit(0)`) halting active workers; sensitive license and regex buffers are wiped in-place via `zeroize` immediately after startup verification.
 
 ---
 
@@ -86,7 +86,7 @@ Full methodology and memory telemetry: **[https://bloatstrip.com/benchmarks](htt
 
 ## 06 // TECHNICAL SPECIFICATIONS
 
-- **Target OS & Binary Format:** Windows 10 / 11 x64 (`PE32+` native executables, user-space `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` installation across `Gemini Engine`, `Claude Engine`, and `OpenAI Engine`; zero UAC/Admin elevation required).
+- **Target OS & Binary Format:** Windows 10 / 11 x64 (`PE32+` native executables, user-space `%LOCALAPPDATA%\Programs\BloatStrip\<Engine>\` installation across `Gemini Engine`, `Anthropic Engine`, and `OpenAI Engine`; zero UAC/Admin elevation required).
 - **Streaming Memory Model:** Bounded `1 MiB` native streaming I/O; zero full-DOM allocation (`~64 MB` peak RSS regardless of input file size).
 - **Parallelism & SIMD:** `Rayon` work-stealing threadpool + `AVX2` vectorized string/HTML scanning.
 - **Graphics Backend:** Pure Rust `egui` / `eframe` over `wgpu` (**DirectX 12**); native Win32 immediate-mode rendering with zero DOM tree retention or Electron/V8 runtime overhead.
